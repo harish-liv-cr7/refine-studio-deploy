@@ -42,38 +42,43 @@ export function ServiceCard({ title, description, price, duration, imageSrc, sty
   }
 
   return (
-    <Card className="overflow-hidden transition-all duration-200 hover:shadow-md">
-      <div className="relative h-48 overflow-hidden">
+    <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 backdrop-blur-[16px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.18)] rounded-[20px] shadow-[0_4px_30px_rgba(0,0,0,0.4)] animate-fade-in">
+      <div className="relative h-48 overflow-hidden rounded-t-[20px]">
         <Image
           src={imageSrc || "/placeholder.svg"}
           alt={title}
           fill
-          className="object-cover transition-transform duration-300 hover:scale-105"
+          className="object-cover transition-transform duration-300 hover:scale-105 rounded-t-[16px]"
         />
       </div>
       <CardContent className="p-6">
-        <div className="space-y-2">
-          <h3 className="font-bold text-xl">{title}</h3>
-          <p className="text-muted-foreground">{description}</p>
+        <div className="space-y-3">
+          <h3 className="font-semibold text-xl text-white">{title}</h3>
+          <p className="text-[#B0B0B0] text-sm leading-relaxed">{description}</p>
 
           {/* Display stylist if provided */}
           {stylist && (
-            <div className="flex items-center gap-1 text-sm mt-2">
-              <User className="h-3.5 w-3.5 text-primary" />
-              <span>By {stylist}</span>
+            <div className="flex items-center gap-2 text-sm mt-3">
+              <User className="h-4 w-4 text-white" />
+              <span className="text-[#B0B0B0]">By {stylist}</span>
             </div>
           )}
         </div>
       </CardContent>
-      <CardFooter className="flex justify-between p-6 pt-0">
-        <div>
-          <p className="font-medium text-lg">{price}</p>
-          <div className="flex items-center gap-1 text-sm text-muted-foreground">
-            <Clock className="h-3.5 w-3.5" />
+      <CardFooter className="flex justify-between items-center p-6 pt-0">
+        <div className="space-y-1">
+          <p className="font-semibold text-lg text-white">{price}</p>
+          <div className="flex items-center gap-2 text-sm text-[#B0B0B0]">
+            <Clock className="h-4 w-4" />
             <span>{duration}</span>
           </div>
         </div>
-        <Button onClick={handleBookClick}>Book</Button>
+        <Button 
+          onClick={handleBookClick}
+          className="rounded-[9999px] px-5 py-2.5 bg-black text-white border border-black hover:bg-gray-800 hover:shadow-lg transition-all duration-300"
+        >
+          Book
+        </Button>
       </CardFooter>
     </Card>
   )

@@ -11,8 +11,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { useBooking } from "@/contexts/booking-context"
 
-// Staff data with phone numbers and optional Booksy URLs
-const staffMembers = [
+  // Staff data with phone numbers and optional Booksy URLs
+  const staffMembers = [
   {
     id: "stylist1",
     name: " Yanet Mendoza",
@@ -98,6 +98,13 @@ export function BookingSection() {
     }
   }, [selectedStaff, selectedStaffMember])
 
+  // Auto-select online booking if available
+  useEffect(() => {
+    if (selectedStaffMember?.booksyUrl) {
+      setContactMethod("online")
+    }
+  }, [selectedStaffMember])
+
   const handleBooking = () => {
     if (selectedStaffMember) {
       if (contactMethod === "online" && selectedStaffMember.booksyUrl) {
@@ -111,52 +118,43 @@ export function BookingSection() {
   }
 
   return (
-    <div className="mt-8 max-w-4xl mx-auto">
-      <Card className="bg-white shadow-lg border-primary/10">
+    <div className="mt-8 w-full max-w-7xl mx-auto">
+      <Card className="backdrop-blur-[16px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.18)] rounded-[20px] shadow-[0_4px_30px_rgba(0,0,0,0.4)]">
         <CardContent className="p-6">
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">
-            <TabsList className="grid w-full grid-cols-1">
-              <TabsTrigger value="staff">Choose Staff</TabsTrigger>
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-8">
+            <TabsList className="grid w-full grid-cols-1 bg-transparent border-none p-0">
+              <TabsTrigger 
+                value="staff" 
+                className="rounded-[9999px] px-6 py-3 bg-transparent border border-white text-white data-[state=active]:bg-white data-[state=active]:text-black transition-all duration-300 hover:bg-white/10"
+              >
+                Choose Staff
+              </TabsTrigger>
             </TabsList>
-            <TabsContent value="staff" className="mt-6">
-              <h3 className="text-xl font-bold mb-4">Select Your Stylist</h3>
-              <RadioGroup value={selectedStaff} onValueChange={setSelectedStaff} className="grid gap-4 md:grid-cols-2">
+            <TabsContent value="staff" className="mt-8">
+              <h3 className="text-2xl font-bold mb-6 text-white">Select Your Stylist</h3>
+              <RadioGroup value={selectedStaff} onValueChange={setSelectedStaff} className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {staffMembers.map((staff) => (
                   <div key={staff.id} className="relative">
                     <RadioGroupItem value={staff.id} id={staff.id} className="peer sr-only" />
                     <Label
                       htmlFor={staff.id}
-                      className="flex gap-4 p-4 border rounded-lg cursor-pointer hover:bg-secondary peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-secondary/50"
+                      className="flex flex-col gap-3 p-4 border border-[rgba(255,255,255,0.1)] rounded-[20px] cursor-pointer hover:bg-[rgba(255,255,255,0.05)] peer-data-[state=checked]:border-white peer-data-[state=checked]:bg-[rgba(255,255,255,0.1)] transition-all duration-300 backdrop-blur-[8px] bg-[rgba(255,255,255,0.03)] h-[200px]"
                     >
-                      <div className="relative h-16 w-16 rounded-full overflow-hidden flex-shrink-0">
-                        <Image src={staff.image || "/placeholder.svg"} alt={staff.name} fill className="object-cover" />
+                      <div className="flex items-center gap-3">
+                        <div className="relative h-16 w-16 rounded-full overflow-hidden flex-shrink-0 border-2 border-[rgba(255,255,255,0.2)]">
+                          <Image src={staff.image || "/placeholder.svg"} alt={staff.name} fill className="object-cover" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-semibold text-base text-white truncate">{staff.name}</h4>
+                          <p className="text-sm text-[#B0B0B0] truncate">{staff.role}</p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="font-medium">{staff.name}</h4>
-                        <p className="text-sm text-muted-foreground">{staff.role}</p>
-                        <div className="flex flex-wrap gap-1 mt-1">
-                          {staff.specialties.map((specialty, index) => (
-                            <span key={index} className="text-xs bg-secondary px-2 py-0.5 rounded-full">
-                              {specialty}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="mt-2 flex gap-2">
-                          <Link
-                            href={`tel:${staff.phone.replace(/[^0-9]/g, "")}`}
-                            className="text-xs flex items-center gap-1 text-primary hover:underline"
-                          >
-                            <Phone className="h-3 w-3" />
-                            Call
-                          </Link>
-                          <Link
-                            href={`sms:${staff.phone.replace(/[^0-9]/g, "")}?body=Hi, I'd like to book an appointment with ${staff.name} for ${selectedService} services.`}
-                            className="text-xs flex items-center gap-1 text-primary hover:underline"
-                          >
-                            <MessageSquare className="h-3 w-3" />
-                            Text
-                          </Link>
-                        </div>
+                      <div className="flex flex-wrap gap-1">
+                        {staff.specialties.map((specialty, index) => (
+                          <span key={index} className="text-xs bg-[rgba(255,255,255,0.1)] text-white px-2 py-0.5 rounded-full border border-[rgba(255,255,255,0.2)]">
+                            {specialty}
+                          </span>
+                        ))}
                       </div>
                     </Label>
                   </div>
@@ -166,24 +164,17 @@ export function BookingSection() {
           </Tabs>
 
           {selectedStaffMember && (
-            <div className="mt-6 pt-6 border-t">
-              <h3 className="font-medium mb-3">How would you like to book with {selectedStaffMember.name}?</h3>
+            <div className="mt-8 pt-8 border-t border-[rgba(255,255,255,0.1)]">
+              <h3 className="font-semibold mb-4 text-white">How would you like to book with {selectedStaffMember.name}?</h3>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-                {selectedStaffMember.booksyUrl && (
-                  <Button
-                    variant={contactMethod === "online" ? "default" : "outline"}
-                    className="flex gap-2 justify-center"
-                    onClick={() => setContactMethod("online")}
-                  >
-                    <Calendar className="h-4 w-4" />
-                    Book Online
-                  </Button>
-                )}
-
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <Button
                   variant={contactMethod === "call" ? "default" : "outline"}
-                  className="flex gap-2 justify-center"
+                  className={`flex gap-2 justify-center rounded-[9999px] px-6 py-3 transition-all duration-300 ${
+                    contactMethod === "call" 
+                      ? "bg-white text-black hover:bg-gray-100" 
+                      : "bg-transparent text-white border-white hover:bg-white/10"
+                  }`}
                   onClick={() => setContactMethod("call")}
                 >
                   <Phone className="h-4 w-4" />
@@ -192,7 +183,11 @@ export function BookingSection() {
 
                 <Button
                   variant={contactMethod === "text" ? "default" : "outline"}
-                  className="flex gap-2 justify-center"
+                  className={`flex gap-2 justify-center rounded-[9999px] px-6 py-3 transition-all duration-300 ${
+                    contactMethod === "text" 
+                      ? "bg-white text-black hover:bg-gray-100" 
+                      : "bg-transparent text-white border-white hover:bg-white/10"
+                  }`}
                   onClick={() => setContactMethod("text")}
                 >
                   <MessageSquare className="h-4 w-4" />
@@ -200,7 +195,10 @@ export function BookingSection() {
                 </Button>
               </div>
 
-              <Button onClick={handleBooking} className="w-full">
+              <Button 
+                onClick={handleBooking} 
+                className="w-full rounded-[9999px] px-8 py-4 bg-black text-white border border-black hover:bg-gray-800 hover:shadow-lg transition-all duration-300 font-semibold text-base"
+              >
                 {contactMethod === "online" ? "Book Online" : contactMethod === "call" ? "Call Now" : "Text Now"}
               </Button>
             </div>

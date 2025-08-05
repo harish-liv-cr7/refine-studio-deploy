@@ -10,20 +10,25 @@ interface TestimonialCardProps {
 
 export function TestimonialCard({ name, quote, rating, service }: TestimonialCardProps) {
   return (
-    <Card>
+    <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 backdrop-blur-[16px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.18)] rounded-[20px] shadow-[0_4px_30px_rgba(0,0,0,0.4)] animate-fade-in">
       <CardContent className="p-6">
-        <div className="flex mb-4">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star key={i} className={i < rating ? "h-5 w-5 fill-primary text-primary" : "h-5 w-5 text-muted"} />
-          ))}
+        <div className="space-y-4">
+          {/* Star Rating */}
+          <div className="flex pt-2">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <span key={i} className={i < rating ? "text-[#FFD700] text-base" : "text-[#B0B0B0] text-base"}>★</span>
+            ))}
+          </div>
+          
+          {/* Quote */}
+          <blockquote className="space-y-4">
+            <p className="text-white text-base leading-[1.5]">"{quote}"</p>
+            <footer className="pt-2">
+              <div className="font-semibold text-base text-white">{name}</div>
+              <div className="text-sm text-[#B0B0B0]">{service}</div>
+            </footer>
+          </blockquote>
         </div>
-        <blockquote className="space-y-2">
-          <p className="text-muted-foreground">"{quote}"</p>
-          <footer className="mt-4">
-            <div className="font-medium">{name}</div>
-            <div className="text-sm text-muted-foreground">{service}</div>
-          </footer>
-        </blockquote>
       </CardContent>
     </Card>
   )

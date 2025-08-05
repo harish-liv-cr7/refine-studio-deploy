@@ -1,0 +1,17 @@
+<svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Scissors Icon -->
+  <path d="M8 12L16 20L8 28" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 12L8 20L16 28" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12" cy="20" r="2" fill="white"/>
+  
+  <!-- Comb Icon -->
+  <path d="M25 12L25 28" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M25 12L30 12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M25 16L28 16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M25 20L29 20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M25 24L28 24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Text -->
+  <text x="40" y="18" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="white" letter-spacing="0.5">REFINE</text>
+  <text x="40" y="32" font-family="Inter, sans-serif" font-size="10" font-weight="400" fill="#B0B0B0" letter-spacing="1">STUDIO</text>
+</svg> 
